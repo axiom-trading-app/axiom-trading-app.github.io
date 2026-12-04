@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Axiom Trading Download | Solana Memecoin & Perpetuals Terminal</title>
+
+<meta name="description" content="Axiom is a web-based trading terminal for Solana memecoins and Hyperliquid perpetuals. Migration sniping, bundle checker, and wallet tracking. No app download required.">
+
+<meta name="keywords" content="Axiom Trading, Axiom Trade, Axiom Solana, Axiom Memecoin, Axiom Terminal, Solana Trading Bot, Hyperliquid Perpetuals, Axiom Bundle Checker">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="Axiom Trading">
+<meta name="theme-color" content="#0a0f0a">
+<meta name="google-site-verification" content="X6CEKOWnezZ3pGUCFxZOVlL3Tksyxm17T8btWMQK3fQ" />
+
+<link rel="canonical" href="https://axiom-trading-app.github.io/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Axiom Trading Download">
+<meta property="og:description" content="Solana memecoin and perpetuals terminal. Migration sniping and bundle detection.">
+<meta property="og:url" content="https://axiom-trading-app.github.io/">
+<meta property="og:image" content="https://axiom-trading-app.github.io/preview.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Axiom Trading Download">
+<meta name="twitter:description" content="Web-based Solana trading terminal with migration sniping and perps.">
+<meta name="twitter:image" content="https://axiom-trading-app.github.io/preview.jpg">
+
+<!-- Schema -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Axiom",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Web Browser",
+  "description":"Axiom is a web-based trading platform for Solana memecoins and Hyperliquid perpetual futures with migration sniping, bundle detection, and wallet tracking.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "url":"https://axiom-trading-app.github.io/"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#0a0f0a;
+  color:#ffffff;
+  overflow-x:hidden;
+  line-height:1.8;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#22c55e35,transparent 70%);
+  top:-250px;
+  left:-250px;
+  z-index:-1;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#06b6d435,transparent 70%);
+  bottom:-250px;
+  right:-250px;
+  z-index:-1;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  backdrop-filter:blur(18px);
+  background:rgba(10,15,10,.8);
+  border-bottom:1px solid rgba(34,197,94,.15);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 0;
+}
+
+.logo{
+  font-size:1.8rem;
+  font-weight:900;
+  background:linear-gradient(to right,#4ade80,#22d3ee);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#bbf7d0;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:#ffffff;
+}
+
+.download-btn{
+  background:linear-gradient(135deg,#16a34a,#0891b2);
+  padding:14px 24px;
+  border-radius:14px;
+  color:#fff !important;
+  font-weight:700;
+  box-shadow:0 10px 30px rgba(22,163,74,.35);
+}
+
+.hero{
+  min-height:95vh;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  padding:100px 0;
+}
+
+.hero h1{
+  font-size:4.8rem;
+  line-height:1.05;
+  margin-bottom:25px;
+  font-weight:900;
+}
+
+.gradient{
+  background:linear-gradient(to right,#4ade80,#22d3ee);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  max-width:950px;
+  margin:auto;
+  color:#cbd5e1;
+  font-size:1.15rem;
+}
+
+.hero-buttons{
+  margin-top:40px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:18px 32px;
+  border-radius:18px;
+  text-decoration:none;
+  font-weight:800;
+  transition:.3s;
+}
+
+.primary{
+  background:linear-gradient(135deg,#16a34a,#0891b2);
+  color:#fff;
+  box-shadow:0 20px 40px rgba(22,163,74,.35);
+}
+
+.secondary{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  color:#fff;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+.stats{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.stat-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(34,197,94,.15);
+  border-radius:24px;
+  padding:35px;
+  backdrop-filter:blur(12px);
+  transition:.3s;
+}
+
+.stat-card:hover{
+  transform:translateY(-5px);
+  border-color:#22c55e;
+}
+
+.stat-card h3{
+  font-size:2rem;
+  margin-bottom:10px;
+  background:linear-gradient(to right,#4ade80,#22d3ee);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.stat-card p{
+  color:#94a3b8;
+  font-size:0.9rem;
+}
+
+section{
+  padding:100px 0;
+}
+
+.section-title{
+  text-align:center;
+  font-size:2.8rem;
+  margin-bottom:20px;
+  font-weight:900;
+}
+
+.section-sub{
+  text-align:center;
+  color:#cbd5e1;
+  max-width:900px;
+  margin:auto auto 60px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+
+.feature{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(34,197,94,.15);
+  border-radius:24px;
+  padding:35px;
+  transition:.3s;
+}
+
+.feature:hover{
+  transform:translateY(-5px);
+  border-color:#22d3ee;
+}
+
+.feature h3{
+  margin-bottom:18px;
+  font-size:1.35rem;
+  color:#86efac;
+}
+
+.feature p{
+  color:#cbd5e1;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;
+}
+
+.step{
+  position:relative;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(34,197,94,.15);
+  border-radius:24px;
+  padding:35px;
+}
+
+.step span{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:3rem;
+  font-weight:900;
+  color:rgba(34,197,94,.15);
+}
+
+.step h3{
+  margin-bottom:12px;
+  font-size:1.1rem;
+  color:#86efac;
+}
+
+.step p{
+  color:#cbd5e1;
+  font-size:0.95rem;
+}
+
+.faq{
+  max-width:900px;
+  margin:auto;
+}
+
+.faq-item{
+  margin-bottom:18px;
+  border-radius:18px;
+  overflow:hidden;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(34,197,94,.15);
+}
+
+.faq-question{
+  padding:24px;
+  cursor:pointer;
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#86efac;
+}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:.4s;
+  padding:0 24px;
+  color:#cbd5e1;
+}
+
+.faq-item.active .faq-answer{
+  max-height:300px;
+  padding:0 24px 24px;
+}
+
+footer{
+  padding:50px 0;
+  border-top:1px solid rgba(34,197,94,.15);
+  text-align:center;
+  color:#64748b;
+}
+
+.sticky-download{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:999;
+}
+
+.sticky-download a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  padding:18px 28px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#16a34a,#0891b2);
+  display:inline-block;
+  box-shadow:0 15px 40px rgba(22,163,74,.35);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+@media(max-width:768px){
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .section-title{
+    font-size:2rem;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<div class="container">
+
+<nav>
+
+<div class="logo">
+Axiom
+</div>
+
+<div class="nav-links">
+
+<a href="#features">Features</a>
+<a href="#install">Access</a>
+<a href="#faq">FAQ</a>
+
+<a href="https://a777.lt/2qYqBV" class="download-btn">
+Open Terminal
+</a>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<h1>
+Trade <span class="gradient">Solana</span><br>
+At Axiom Speed
+</h1>
+
+<p>
+Axiom is a web-based trading terminal built for Solana memecoins and Hyperliquid perpetual futures. It combines the speed of a sniping bot with the depth of a full trading interface: migration sniping, bundle detection, wallet tracking, and up to 50x leverage on perps — all in one place. There is no app to download. Axiom runs entirely in your browser. In late 2026, Axiom became the second-highest revenue-generating app on Solana, behind only pump.fun, with over 50% of the trading bot market share.
+</p>
+
+<div class="hero-buttons">
+
+<a href="https://a777.lt/2qYqBV" class="btn primary">
+Open Axiom Terminal
+</a>
+
+<a href="#features" class="btn secondary">
+Explore Features
+</a>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3>Web App</h3>
+<p>No Download Required</p>
+</div>
+
+<div class="stat-card">
+<h3>Solana</h3>
+<p>Memecoin Sniping</p>
+</div>
+
+<div class="stat-card">
+<h3>50x</h3>
+<p>Perpetuals Leverage</p>
+</div>
+
+<div class="stat-card">
+<h3>Y Combinator</h3>
+<p>Backed Startup</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="features">
+
+<div class="container">
+
+<h2 class="section-title">
+Axiom Features
+</h2>
+
+<p class="section-sub">
+Axiom is built for traders who need to act in the same block as everyone else. Every feature is designed around speed, information, and execution control.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Migration Sniping</h3>
+
+<p>
+Axiom's signature feature. Migration Buy fires an order the instant a pump.fun token graduates from its bonding curve into a real pool. You arm the snipe in advance from the Final Stretch column in Pulse, and Axiom submits it through its own nodes — no third-party sniper bot in between. Migration Sell lets you pre-set an exit that triggers on graduation, converting an open-ended race into a defined-risk trade.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Bundle Checker</h3>
+
+<p>
+Bundle Checker flags coordinated buys where four or more transactions land in the same block. It filters out wallets that do not maintain a consistent bundling pattern, reducing false positives. A high bundle percentage going into migration suggests the run up the curve was orchestrated, and coordinated supply has to go somewhere.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Perpetual Futures</h3>
+
+<p>
+Axiom integrates Hyperliquid perpetuals directly into the terminal. You can trade perps with up to 50x leverage without leaving the platform, with a 0.01% fee per transaction. This combination of Solana memecoins and Hyperliquid perps is what analysts credit with Axiom's rapid rise.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Pulse & Final Stretch</h3>
+
+<p>
+Pulse is Axiom's real-time token feed. The Final Stretch column groups coins whose bonding curves are close to filling, giving you a candidate list for migration snipes. Each row shows the dev's share, sniper percentage, insider percentage, and bundle percentage at a glance.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Wallet Tracking & Trader Scan</h3>
+
+<p>
+Track specific wallets and copy their trades, or use Trader Scan after a fill to see who else is in the position. Trader Scan shows total bought, total sold, current balance, realized PnL, and holding duration per wallet.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Non-Custodial Wallet</h3>
+
+<p>
+Axiom includes a built-in non-custodial wallet secured by Turnkey. Your funds remain in your control. You can also connect an external wallet if you prefer. The platform supports buying crypto through Coinbase for up to $500 per week without KYC.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+What Is Axiom?
+</h2>
+
+<p class="section-sub">
+Axiom is not a downloadable application. It is a web-based terminal that runs in your browser. There is no iOS or Android app. The only official address is axiom.trade.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Web-Only by Design</h3>
+
+<p>
+Axiom runs at axiom.trade in any modern browser. On mobile, you can add it to your home screen for a one-tap shortcut, but it remains a bookmark, not a native app.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Built by Y Combinator Founders</h3>
+
+<p>
+Axiom was co-founded by Henry Zhang and Preston Ellis, two UC San Diego computer science graduates who were accepted into Y Combinator's winter batch. Y Combinator connected them with crypto entrepreneur Jordan Fish (Cobie), who advised them on strategy. The company has been profitable and has not raised additional venture funding.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Revenue & Market Share</h3>
+
+<p>
+In late 2026, Axiom generated around $10.5 million in weekly revenue, second only to pump.fun's $12.2 million on Solana. It holds over 50% of the Solana trading bot market share by itself, surpassing the combined volume of Photon, BullX, and Trojan.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="install">
+
+<div class="container">
+
+<h2 class="section-title">
+How To Access Axiom
+</h2>
+
+<p class="section-sub">
+There is nothing to install. Access Axiom directly in your browser and verify you are on the correct domain before connecting a wallet.
+</p>
+
+<div class="steps">
+
+<div class="step">
+
+<span>1</span>
+
+<h3>Open axiom.trade</h3>
+
+<p>
+Type the address yourself in Safari, Chrome, or Brave. The only official domain is axiom.trade.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>2</span>
+
+<h3>Create or Connect a Wallet</h3>
+
+<p>
+Axiom provides a built-in non-custodial wallet secured by Turnkey. You can also connect an external Solana wallet like Phantom. Log in with email, Google, or your wallet — whichever you prefer.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>3</span>
+
+<h3>Fund Your Account</h3>
+
+<p>
+Deposit SOL to trade Solana memecoins. For perpetuals, convert SOL to USDC on Hyperliquid directly within Axiom. Keep a small buffer above your trade amount for network fees.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>4</span>
+
+<h3>Start Trading</h3>
+
+<p>
+Find a token by pasting its contract address into the search bar. Set your slippage, priority fee, and MEV protection in Trading Settings. Press Buy. For migration snipes, arm orders from the Final Stretch column in Pulse.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Why Traders Use Axiom
+</h2>
+
+<p class="section-sub">
+Axiom has become the dominant Solana trading terminal because it combines two of the most popular trading products of the moment in a single interface, with execution speed that manual trading cannot match.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Speed Advantage</h3>
+
+<p>
+Axiom submits orders through its own custom nodes rather than shared public endpoints. In a race measured in blocks, submission path matters more than human reaction time. Migration snipes are armed in advance and fired automatically when the pool exists.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Information Density</h3>
+
+<p>
+Pulse rows show dev share, sniper percentage, insider percentage, bundle percentage, and liquidity at a glance. You can screen a token before arming a snipe instead of buying blind and hoping.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Perps + Memecoins</h3>
+
+<p>
+Most trading bots focus on one or the other. Axiom combines Solana memecoin sniping with Hyperliquid perpetual futures, so you can trade both sides of the market without switching platforms. Analysts credit this combination as Axiom's key differentiator.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Common Axiom Considerations
+</h2>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Web-Only Access</h3>
+
+<p>
+Axiom is a browser-based terminal. There is no native desktop or mobile application. The mobile experience is the same web interface, optimized for smaller screens.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Official Domain</h3>
+
+<p>
+The official address for Axiom is axiom.trade. Bookmark it for quick access.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Memecoin Trading Is High Risk</h3>
+
+<p>
+Most memecoins go to zero. Migration sniping concentrates risk into a single moment. A large share of migrations do not continue upward. Position sizing is the only real control you have, because the trade is committed before you can see the outcome.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Is Axiom Safe?
+</h2>
+
+<p class="section-sub">
+The official Axiom at axiom.trade uses non-custodial infrastructure and is a legitimate, venture-backed product. The main risks come from the inherent volatility of memecoin trading.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Non-Custodial by Design</h3>
+
+<p>
+Axiom's wallet is non-custodial. You control your keys, and Axiom does not hold your funds. The wallet infrastructure is provided by Turnkey. This means Axiom cannot freeze or seize your assets.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Official Domain Only</h3>
+
+<p>
+The only legitimate domain is axiom.trade. Bookmark it and access it directly.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Legitimate Backing</h3>
+
+<p>
+Axiom is a Y Combinator-backed company with a public founding team and verified revenue figures reported by Blockworks Research. It is not an anonymous project. This provides a level of accountability that many DeFi platforms lack.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<div class="container">
+
+<h2 class="section-title">
+Frequently Asked Questions
+</h2>
+
+<div class="faq">
+
+<div class="faq-item">
+
+<div class="faq-question">
+Is Axiom free to use?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Axiom charges trading fees rather than a subscription. It takes 1% of each buy and each sell on Solana memecoins, or 0.8% if you signed up with a referral code. Perpetuals trading carries a 0.01% fee per transaction. There is no cost to create an account or access the terminal.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Is there an Axiom mobile app?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+No. Axiom is a web-only application that runs in your browser at axiom.trade. There is no native iOS or Android app. You can add axiom.trade to your home screen as a bookmark, but it is not a native app.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+What is migration sniping?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+When a pump.fun token completes its bonding curve, it migrates to a real liquidity pool like PumpSwap. Migration Buy fires an order at that exact moment. You arm the order in advance, and Axiom submits it through its own nodes when the pool exists. This lets you participate in the busiest seconds of a token's life without manual clicking.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+How do I access Axiom?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Axiom runs in any modern browser at axiom.trade. Type the address yourself or bookmark it. Create or connect a wallet, deposit SOL, and start trading. No installation is required.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Disclaimer
+</h2>
+
+<div class="feature" style="max-width:1000px;margin:auto;">
+
+<p>
+Axiom is an independent trading platform developed by Axiom Trading. This website is an informational resource and is not the official Axiom website. The official domain is axiom.trade.
+</p>
+
+<br>
+
+<p>
+Axiom is a trading terminal, not a financial advisor. Nothing on this website constitutes financial advice. Cryptocurrency trading, especially memecoin trading and leveraged perpetual futures, carries a high risk of loss. Most memecoins lose value. Never trade with funds you cannot afford to lose.
+</p>
+
+<br>
+
+<p>
+There is no Axiom mobile app. The platform is accessible exclusively through the web.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+<p>
+© 2026 Axiom Trading Guide. Independent resource. Not affiliated with Axiom.
+</p>
+
+</div>
+
+</footer>
+
+<div class="sticky-download">
+
+<a href="https://a777.lt/2qYqBV">
+Open Axiom Terminal
+</a>
+
+</div>
+
+<script>
+
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+
+item.addEventListener('click', () => {
+
+item.classList.toggle('active');
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
